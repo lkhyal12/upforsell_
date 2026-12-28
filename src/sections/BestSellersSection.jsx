@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from "react";
 import ProductCard from "../compnents/ProductCard";
 import axios from "axios";
-import { getErrorMsg } from "../../lib/utils";
+import { getErrorMsg } from "../lib/utils";
 const apiUrl = "https://dummyjson.com/products";
 const BestSellersSection = () => {
   const [products, setProducts] = useState([]);

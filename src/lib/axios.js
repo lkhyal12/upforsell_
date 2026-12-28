@@ -1,6 +1,6 @@
 import axios from "axios";
-import useAuth from "../src/store/authStore";
-i;
+import useAuth from "../store/authStore";
+
 const api = axios.create({
   baseURL: import.meta.env.VITE_BAKCKEND_URL,
   withCredentials: true,

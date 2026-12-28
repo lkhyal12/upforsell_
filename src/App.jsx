@@ -3,6 +3,9 @@ import Nvabar from "./compnents/Nvabar";
 import HomePage from "./pages/Home";
 import Footer from "./compnents/Footer";
 import Browse from "./pages/Browse";
+import SignupPage from "./pages/SignupPage";
+import LoginPage from "./pages/LoginPage";
+import ProductPage from "./pages/ProductPage";
 
 const App = () => {
   return (
@@ -11,6 +14,9 @@ const App = () => {
       <Routes>
         <Route path="/" element={<HomePage />} />
         <Route path="/shop" element={<Browse />} />
+        <Route path="/signup" element={<SignupPage />} />
+        <Route path="/login" element={<LoginPage />} />
+        <Route path="/products/:id" element={<ProductPage />} />
       </Routes>
       <Footer />
     </div>

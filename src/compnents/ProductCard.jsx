@@ -4,7 +4,15 @@ import { Link } from "react-router-dom";
 import useAuth from "../store/authStore";
 
 const ProductCard = ({ product }) => {
-  const { image, title, originalPrice, price, productId } = product;
+  const {
+    image,
+    title,
+    originalPrice,
+    price,
+    id,
+    productId: productIdProp,
+  } = product;
+  const productId = id || productIdProp;
   const { user } = useAuth();
   const userId = user?._id;
   function addToCart({ productId, userId }) {}

@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import headPhonesImage from "../assets/headphones.png";
 import { useSearchParams } from "react-router-dom";
 import axios from "axios";
-import { getErrorMsg } from "../../lib/utils";
+import { getErrorMsg } from "../lib/utils";
 import { SlidersHorizontal } from "lucide-react";
 import BrowseDesktopSideBar from "../compnents/BrowseDesktopSideBar";
 import ProductCard from "../compnents/ProductCard";
