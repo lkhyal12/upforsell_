@@ -2,6 +2,7 @@ import React, { useEffect, useState } from "react";
 import logo from "../assets/logo.png";
 import { Link, useNavigate } from "react-router-dom";
 import { Menu, Search, ShoppingCart, User } from "lucide-react";
+import CartSlideBar from "./CartSlideBar";
 const links = [
   { href: "/", name: "Home" },
   { href: "/shop", name: "Browse" },
@@ -10,6 +11,7 @@ const links = [
 ];
 const Nvabar = () => {
   const [windowWidth, setWindowWidth] = useState(window.innerWidth);
+  const [isCartOpen, setIsCartOpen] = useState(false);
   const user = false;
   useEffect(() => {
     function handleResize() {
@@ -20,12 +22,18 @@ const Nvabar = () => {
   }, []);
   return (
     <div className="h-18 flex items-center justify-center py-2  shadow">
-      {windowWidth <= 1024 ? <MobileNav /> : <DesktopNav user={user} />}
+      {windowWidth <= 1024 ? (
+        <MobileNav />
+      ) : (
+        <DesktopNav user={user} setIsCartOpen={setIsCartOpen} />
+      )}
+
+      <CartSlideBar isCartOpen={isCartOpen} setIsCartOpen={setIsCartOpen} />
     </div>
   );
 };
 
-function DesktopNav({ user }) {
+function DesktopNav({ user, setIsCartOpen }) {
   const navigate = useNavigate();
   return (
     <div className="w-full px-5 mx-auto">
@@ -52,7 +60,10 @@ function DesktopNav({ user }) {
         </div>
         {/* right side */}
         <div className="flex items-center gap-6 text-gray-900">
-          <div className="relative">
+          <div
+            className="relative cusror-pointer"
+            onClick={() => setIsCartOpen((prev) => !prev)}
+          >
             <span className="absolute bg-red-500 text-white size-5 flex items-center justify-center rounded-full text-sm -top-3 -right-3">
               0
             </span>
@@ -65,11 +76,17 @@ function DesktopNav({ user }) {
 
           {!user ? (
             <div className="flex items-center gap-5">
-              <button className="py-1 px-4 border rounded-lg cursor-pointer border-black font-bold ">
+              <button
+                className="py-1 px-4 border rounded-lg cursor-pointer border-black font-bold "
+                onClick={() => navigate("/login")}
+              >
                 Log In
               </button>
 
-              <button className="py-1 px-4 border rounded-lg cursor-pointer bg-emerald-500 text-white border-emerald-500 font-bold ">
+              <button
+                className="py-1 px-4 border rounded-lg cursor-pointer bg-emerald-500 text-white border-emerald-500 font-bold "
+                onClick={() => navigate("/sign-up")}
+              >
                 Sign Up
               </button>
             </div>
